@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TaskBoard | Organize. Prioritize. Achieve.</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="app">
+    <aside class="sidebar glass">
+      <div class="brand"><div class="brand-mark">✓</div><div class="brand-name">Task<span>Board</span></div></div>
+      <nav class="nav">
+        <a class="active" href="#dashboard">▦ <span>Dashboard</span></a>
+        <a href="#tasks">☑ <span>My Tasks</span></a>
+        <a href="#settings">⚙ <span>Settings</span></a>
+        <a href="#about">ⓘ <span>About</span></a>
+      </nav>
+      <div class="side-promo glass">
+        <div class="rocket">🚀</div><strong>Stay Productive!</strong>
+        <p>Small steps make big results.</p>
+      </div>
+      <div class="profile"><div class="avatar">SJ</div><div><strong>Satyam Kumar Jha</strong><small>Developer</small></div></div>
+    </aside>
+
+    <main id="dashboard">
+      <div class="topbar">
+        <input id="searchInput" class="search" type="search" placeholder="⌕  Search tasks..." />
+        <button class="top-icon" aria-label="Notifications">♧</button>
+        <button class="top-icon" id="themeButton" aria-label="Change theme">☼</button>
+      </div>
+
+      <section class="hero glass">
+        <div><h1>Welcome Back, <span>Satyam!</span></h1><p>Organize. Prioritize. Achieve. 🚀</p></div>
+        <div class="hero-badge">🏆 &nbsp; You're on track!<br><small>Keep going 💪</small></div>
+      </section>
+
+      <div class="toolbar">
+        <button class="btn btn-primary" id="openModal">＋ Add New Task</button>
+        <div class="filters">
+          <button class="filter active" data-filter="All">All</button>
+          <button class="filter" data-filter="To Do">Pending</button>
+          <button class="filter" data-filter="In Progress">In Progress</button>
+          <button class="filter" data-filter="Completed">Completed</button>
+        </div>
+      </div>
+
+      <section class="board" id="tasks">
+        <div class="column glass">
+          <div class="column-head"><span class="column-title"><i class="dot todo-dot"></i> To Do</span><span class="count" id="todoCount">0</span></div>
+          <div id="todoList"></div>
+          <button class="add-inline" data-open>＋ Add Task</button>
+        </div>
+        <div class="column glass">
+          <div class="column-head"><span class="column-title"><i class="dot progress-dot"></i> In Progress</span><span class="count" id="progressCount">0</span></div>
+          <div id="progressList"></div>
+          <button class="add-inline" data-open>＋ Add Task</button>
+        </div>
+        <div class="column glass">
+          <div class="column-head"><span class="column-title"><i class="dot done-dot"></i> Completed</span><span class="count" id="doneCount">0</span></div>
+          <div id="doneList"></div>
+          <button class="add-inline" data-open>＋ Add Task</button>
+        </div>
+        <div class="right-stack">
+          <div class="stats glass">
+            <h3>▥ &nbsp; Productivity</h3>
+            <div class="ring" id="progressRing"><strong id="progressPercent">0%</strong></div>
+            <div class="stats-label">Overall Progress</div>
+            <div class="stat-line"><span>🟢 Completed</span><b id="doneStat">0</b></div>
+            <div class="stat-line"><span>🟡 Pending</span><b id="todoStat">0</b></div>
+            <div class="stat-line"><span>🔵 In Progress</span><b id="progressStat">0</b></div>
+          </div>
+          <div class="quick glass">
+            <h3>⚡ Quick Actions</h3>
+            <button class="btn btn-primary" data-open>＋ Add Task</button>
+            <button class="btn" id="clearDone">✓ Clear Completed</button>
+          </div>
+        </div>
+      </section>
+
+      <section class="bottom-stats">
+        <div class="mini-stat glass">Total Tasks<b id="totalStat">0</b></div>
+        <div class="mini-stat glass">Completed<b id="completedMini">0</b></div>
+        <div class="mini-stat glass">Pending<b id="pendingMini">0</b></div>
+        <div class="mini-stat glass">In Progress<b id="progressMini">0</b></div>
+      </section>
+      <footer>Dream Big &nbsp; • &nbsp; Work Hard &nbsp; • &nbsp; Stay Focused</footer>
+    </main>
+  </div>
+
+  <div class="modal-backdrop" id="modalBackdrop">
+    <form class="modal glass" id="taskForm">
+      <div class="modal-head"><h2>＋ Add New Task</h2><button type="button" class="close" id="closeModal">×</button></div>
+      <div class="form-grid">
+        <label><span class="field-label">Task title *</span><input class="field" id="taskTitle" required maxlength="70" placeholder="Enter task title..." /></label>
+        <label><span class="field-label">Description</span><textarea class="field" id="taskDescription" placeholder="Add a short description..."></textarea></label>
+        <label><span class="field-label">Due date</span><input class="field" id="taskDate" type="date" /></label>
+        <label><span class="field-label">Status</span><select class="field" id="taskStatus"><option>To Do</option><option>In Progress</option><option>Completed</option></select></label>
+        <label><span class="field-label">Priority</span><select class="field" id="taskPriority"><option>Medium</option><option>High</option><option>Low</option></select></label>
+      </div>
+      <div class="modal-actions"><button type="button" class="btn" id="cancelModal">Cancel</button><button class="btn btn-primary" type="submit">Save Task →</button></div>
+    </form>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
